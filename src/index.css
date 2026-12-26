@@ -1,0 +1,224 @@
+/* PharmForge · Swiss-Apothecary Design System · anti-slop monochrome-warm + botanical emerald */
+@import "tailwindcss";
+
+:root {
+  --bg: #f5f2eb;
+  --surface: #fcfbf8;
+  --surface-2: #ece7dc;
+  --ink: #111916;
+  --ink-2: #4a554f;
+  --ink-3: #6c7771;
+  --line: #ddd6c7;
+  --line-strong: #c2b9a5;
+  --brand: #0b5d4b;
+  --brand-hover: #084739;
+  --brand-soft: #e3efe9;
+  --acid: #b83b2a;
+  --acid-soft: #f9e9e6;
+  --base: #1d4e89;
+  --base-soft: #e7eff7;
+  --dark-bg: #111916;
+  --dark-surface: #18231f;
+  --dark-line: #293832;
+  --dark-ink: #f4f0e8;
+  --dark-muted: #98a69f;
+
+  --font-serif: 'Instrument Serif', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, monospace;
+
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+}
+
+@layer base {
+  html,
+  body {
+    overflow-x: clip;
+    background-color: var(--bg);
+    color: var(--ink);
+    font-family: var(--font-sans);
+    font-size: 16px;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  .font-editorial {
+    font-family: var(--font-serif);
+    font-weight: 400;
+    letter-spacing: -0.015em;
+    overflow-wrap: break-word;
+    min-width: 0;
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  a,
+  button,
+  input,
+  select,
+  summary {
+    transition:
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      transform 150ms ease,
+      opacity 150ms ease;
+  }
+
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
+
+/* Subtle entrance animation for hero — visible by default under reduced motion */
+@keyframes pf-rise {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.pf-enter {
+  animation: pf-rise 520ms cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.pf-enter-delay-1 {
+  animation: pf-rise 580ms cubic-bezier(0.22, 1, 0.36, 1) 80ms both;
+}
+
+.pf-enter-delay-2 {
+  animation: pf-rise 620ms cubic-bezier(0.22, 1, 0.36, 1) 150ms both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pf-enter,
+  .pf-enter-delay-1,
+  .pf-enter-delay-2 {
+    animation: none;
+    opacity: 1;
+    transform: none;
+  }
+}
+
+/* Primary and secondary button system (one consistent pair across both pages) */
+.pf-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: var(--brand);
+  color: var(--surface);
+  font-weight: 600;
+  font-size: 0.9375rem;
+  padding: 0.7rem 1.25rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--brand);
+  cursor: pointer;
+}
+
+.pf-btn-primary:hover:not(:disabled) {
+  background-color: var(--brand-hover);
+  border-color: var(--brand-hover);
+  transform: translateY(-1px);
+}
+
+.pf-btn-primary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+.pf-btn-primary:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.pf-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  background-color: transparent;
+  color: var(--ink);
+  font-weight: 500;
+  font-size: 0.9375rem;
+  padding: 0.7rem 1.2rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--line-strong);
+  cursor: pointer;
+}
+
+.pf-btn-secondary:hover:not(:disabled) {
+  background-color: var(--surface);
+  border-color: var(--ink);
+  transform: translateY(-1px);
+}
+
+.pf-btn-secondary:active:not(:disabled) {
+  transform: translateY(0);
+}
+
+/* Precision pH slider */
+input[type='range'].ph-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--acid) 0%, #c87a2a 32%, var(--brand) 62%, var(--base) 100%);
+  outline: none;
+}
+
+input[type='range'].ph-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 3px solid var(--surface);
+  box-shadow: 0 1px 4px rgba(17, 25, 22, 0.35);
+  cursor: pointer;
+}
+
+input[type='range'].ph-slider::-moz-range-thumb {
+  width: 20px;
+  height: 20px;
+  border-radius: 50%;
+  background: var(--ink);
+  border: 3px solid var(--surface);
+  box-shadow: 0 1px 4px rgba(17, 25, 22, 0.35);
+  cursor: pointer;
+}
+
+/* RDKit SVG scaling */
+.rdkit-svg-container svg {
+  width: 100%;
+  height: auto;
+  max-height: 320px;
+  display: block;
+}
+
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  html,
+  body {
+    background: #ffffff !important;
+  }
+}
